@@ -1,0 +1,109 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Dashboard - Circuito{% endblock %}
+
+{% block page_title %}Diagrama del Circuito{% endblock %}
+
+{% block content %}
+<div class="card p-4 mb-4">
+
+    <h5>Circuito Soldado</h5>
+    <div class="d-flex justify-content-between flex-wrap mb-4">
+        <img src="{% static 'images/circuito1.jpg' %}" alt="Diagrama del Circuito 1" style="width: 23%; height: auto; margin-bottom: 10px;">
+        <img src="{% static 'images/circuito2.jpg' %}" alt="Diagrama del Circuito 2" style="width: 23%; height: auto; margin-bottom: 10px;">
+        <img src="{% static 'images/circuito3.jpg' %}" alt="Diagrama del Circuito 3" style="width: 23%; height: auto; margin-bottom: 10px;">
+        <img src="{% static 'images/circuito4.jpg' %}" alt="Diagrama del Circuito 4" style="width: 23%; height: auto; margin-bottom: 10px;">
+    </div>
+
+    <h5>Conexiones</h5>
+    <table class="table align-items-center mb-0">
+        <thead>
+            <tr>
+                <th>Componente</th>
+                <th>Pin</th>
+                <th>Descripción</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>Arduino Nano</td>
+                <td>5V</td>
+                <td>Alimenta el circuito con 5 voltios</td>
+            </tr>
+            <tr>
+                <td>Arduino Nano</td>
+                <td>GND</td>
+                <td>Tierra común del circuito</td>
+            </tr>
+            <tr>
+                <td>MPU6050</td>
+                <td>VCC</td>
+                <td>Alimentación del sensor</td>
+            </tr>
+            <tr>
+                <td>MPU6050</td>
+                <td>GND</td>
+                <td>Tierra del sensor</td>
+            </tr>
+            <tr>
+                <td>MPU6050</td>
+                <td>SCL</td>
+                <td>Pin de reloj I2C conectado a A5</td>
+            </tr>
+            <tr>
+                <td>MPU6050</td>
+                <td>SDA</td>
+                <td>Pin de datos I2C conectado a A4</td>
+            </tr>
+            <tr>
+                <td>HC-05</td>
+                <td>VCC</td>
+                <td>Alimentación del módulo Bluetooth</td>
+            </tr>
+            <tr>
+                <td>HC-05</td>
+                <td>GND</td>
+                <td>Tierra del módulo Bluetooth</td>
+            </tr>
+            <tr>
+                <td>HC-05</td>
+                <td>TX</td>
+                <td>Transmisión serial conectada a RX del Arduino</td>
+            </tr>
+            <tr>
+                <td>HC-05</td>
+                <td>RX</td>
+                <td>Recepción serial conectada a TX del Arduino</td>
+            </tr>
+            <!-- LEDs y resistencias -->
+            <tr>
+                <td>LED Rojo</td>
+                <td>D4</td>
+                <td>LED rojo conectado con resistencia de 220Ω</td>
+            </tr>
+            <tr>
+                <td>LED Verde</td>
+                <td>D5</td>
+                <td>LED verde conectado con resistencia de 220Ω</td>
+            </tr>
+            <tr>
+                <td>LED Azul</td>
+                <td>D6</td>
+                <td>LED azul conectado con resistencia de 220Ω</td>
+            </tr>
+            <tr>
+                <td>LED Amarillo</td>
+                <td>D7</td>
+                <td>LED amarillo conectado con resistencia de 220Ω</td>
+            </tr>
+            <tr>
+                <td>LED Naranja</td>
+                <td>D8</td>
+                <td>LED naranja conectado con resistencia de 220Ω</td>
+            </tr>
+        </tbody>
+    </table>
+
+</div>
+{% endblock %}

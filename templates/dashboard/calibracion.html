@@ -1,0 +1,163 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Calibración{% endblock %}
+{% block page_title %}Módulo de Calibración{% endblock %}
+
+{% block content %}
+
+<div class="container py-4">
+
+  <div class="row justify-content-center mb-4">
+    <div class="col-md-10">
+      <div class="card shadow-sm">
+
+        <div class="card-header bg-warning text-dark text-center fw-bold">
+          ⚙️ Configuración de Calibración
+        </div>
+
+        <div class="card-body">
+          <h5 class="fw-bold mb-3">📋 Valores actuales</h5>
+
+          <!-- Datos JSON -->
+          <pre id="resumen" class="bg-light p-3 rounded border">
+{{ calibracion_json|safe }}
+          </pre>
+
+          <!-- Botón mostrar formulario -->
+          <div class="text-center mt-3">
+            <button id="btnEdit" class="btn btn-primary px-4">
+              ✏️ Editar parámetros
+            </button>
+          </div>
+
+          <!-- Formulario oculto -->
+          <form id="formEdit" class="mt-4" style="display:none;">
+            {% csrf_token %}
+            <h5 class="fw-bold mb-3">✍️ Editar parámetros</h5>
+
+            <!-- Offsets -->
+            <div class="row">
+              <div class="col-md-4 mb-3">
+                <label class="form-label fw-semibold">Offset GX</label>
+                <input name="gx" type="number" step="any" class="form-control"
+                       value="{{ calib.offsets.gx }}">
+              </div>
+              <div class="col-md-4 mb-3">
+                <label class="form-label fw-semibold">Offset GY</label>
+                <input name="gy" type="number" step="any" class="form-control"
+                       value="{{ calib.offsets.gy }}">
+              </div>
+              <div class="col-md-4 mb-3">
+                <label class="form-label fw-semibold">Offset GZ</label>
+                <input name="gz" type="number" step="any" class="form-control"
+                       value="{{ calib.offsets.gz }}">
+              </div>
+            </div>
+
+            <!-- Umbrales -->
+            <div class="row">
+              <div class="col-md-3 mb-3">
+                <label class="form-label fw-semibold">Umbral Derecha</label>
+                <input name="derecha" type="number" class="form-control"
+                       value="{{ calib.umbrales.DERECHA }}">
+              </div>
+              <div class="col-md-3 mb-3">
+                <label class="form-label fw-semibold">Umbral Izquierda</label>
+                <input name="izquierda" type="number" class="form-control"
+                       value="{{ calib.umbrales.IZQUIERDA }}">
+              </div>
+              <div class="col-md-3 mb-3">
+                <label class="form-label fw-semibold">Umbral Arriba</label>
+                <input name="arriba" type="number" class="form-control"
+                       value="{{ calib.umbrales.ARRIBA }}">
+              </div>
+              <div class="col-md-3 mb-3">
+                <label class="form-label fw-semibold">Umbral Reset</label>
+                <input name="reset" type="number" class="form-control"
+                       value="{{ calib.umbrales.RESET }}">
+              </div>
+            </div>
+
+            <!-- Tiempos -->
+            <div class="row">
+              <div class="col-md-6 mb-3">
+                <label class="form-label fw-semibold">Tiempo Bloqueo (s)</label>
+                <input name="bloqueo" type="number" step="any" class="form-control"
+                       value="{{ calib.tiempos.BLOQUEO }}">
+              </div>
+              <div class="col-md-6 mb-3">
+                <label class="form-label fw-semibold">Tiempo Doble (s)</label>
+                <input name="doble" type="number" step="any" class="form-control"
+                       value="{{ calib.tiempos.DOBLE }}">
+              </div>
+            </div>
+
+            <!-- Botones -->
+            <div class="text-center mt-3">
+              <button type="submit" class="btn btn-success px-4">💾 Guardar</button>
+              <button type="button" id="btnCancelar" class="btn btn-secondary px-4 ms-2">Cancelar</button>
+            </div>
+          </form>
+
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+  const btnEdit = document.getElementById("btnEdit");
+  const formEdit = document.getElementById("formEdit");
+  const btnCancel = document.getElementById("btnCancelar");
+
+  // Mostrar/ocultar formulario
+  btnEdit.addEventListener("click", () => {
+    formEdit.style.display = "block";
+    btnEdit.style.display = "none";
+  });
+
+  btnCancel.addEventListener("click", () => {
+    formEdit.style.display = "none";
+    btnEdit.style.display = "inline-block";
+  });
+
+  // Enviar formulario (AJAX)
+  formEdit.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    try {
+      const resp = await fetch("{% url 'editar_calibracion' %}", {
+        method: "POST",
+        body: new FormData(formEdit),
+      });
+      const data = await resp.json();
+
+      if (data.status === "ok") {
+        // Notificación visual limpia
+        const toast = document.createElement('div');
+        toast.className = 'alert alert-success text-center fw-semibold';
+        toast.textContent = '✅ Calibración guardada correctamente';
+        toast.style.position = 'fixed';
+        toast.style.top = '20px';
+        toast.style.left = '50%';
+        toast.style.transform = 'translateX(-50%)';
+        toast.style.zIndex = '9999';
+        document.body.appendChild(toast);
+        setTimeout(() => toast.remove(), 2000);
+
+        // Recarga después de guardar
+        setTimeout(() => window.location.reload(), 2000);
+      } else {
+        alert("⚠️ Error al guardar calibración");
+      }
+    } catch (err) {
+      console.error("Error al conectar con el servidor:", err);
+      alert("❌ No se pudo guardar los cambios.");
+    }
+  });
+});
+</script>
+
+{% endblock %}

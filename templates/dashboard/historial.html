@@ -1,0 +1,73 @@
+{% extends 'base.html' %}
+{% block title %}Historial{% endblock %}
+{% block page_title %}Historial del Circuito{% endblock %}
+
+{% block content %}
+
+<div class="container py-4">
+
+  <!-- Resumen global -->
+  <div class="row mb-4 text-center">
+    <div class="col-md-4 mb-3">
+      <div class="card bg-primary text-white">
+        <div class="card-body">
+          <h5>Total de Sesiones</h5>
+          <h2>{{ total_sesiones }}</h2>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-4 mb-3">
+      <div class="card bg-success text-white">
+        <div class="card-body">
+          <h5>Total de Gestos</h5>
+          <h2>{{ total_gestos }}</h2>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Lista de sesiones -->
+  {% for sesion in sesiones reversed %}
+  <div class="card mb-3 shadow-sm">
+    <div class="card-header bg-light fw-bold">
+      📅 Sesión {{ forloop.counter }} — {{ sesion.inicio }} 
+      {% if sesion.fin %} → {{ sesion.fin }}{% endif %}
+    </div>
+    <div class="card-body">
+      <p><strong>Duración:</strong> {{ sesion.duracion|default:"En curso" }}</p>
+      <p><strong>Total de gestos:</strong> {{ sesion.total_gestos }}</p>
+
+      <button class="btn btn-outline-primary btn-sm" data-bs-toggle="collapse" data-bs-target="#s{{ forloop.counter }}">
+        Ver detalles
+      </button>
+
+      <div id="s{{ forloop.counter }}" class="collapse mt-3">
+        <table class="table table-sm table-striped">
+          <thead>
+            <tr><th>Hora</th><th>Evento</th><th>GX</th><th>GZ</th><th>Acción</th></tr>
+          </thead>
+          <tbody>
+            {% for g in sesion.gestos %}
+            <tr>
+              <td>{{ g.timestamp }}</td>
+              <td>{{ g.evento }}</td>
+              <td>{{ g.gx }}</td>
+              <td>{{ g.gz }}</td>
+              <td>{{ g.action }}</td>
+            </tr>
+            {% empty %}
+            <tr><td colspan="5" class="text-center text-muted">Sin gestos registrados</td></tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+  {% empty %}
+  <div class="alert alert-warning text-center">
+    Aún no hay sesiones registradas.
+  </div>
+  {% endfor %}
+</div>
+
+{% endblock %}

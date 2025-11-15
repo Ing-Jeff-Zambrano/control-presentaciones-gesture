@@ -1,0 +1,192 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Dashboard Principal{% endblock %}
+
+{% block page_title %}Panel de Control{% endblock %}
+
+{% block content %}
+<div class="container py-4">
+
+  <!-- Tarjetas resumen -->
+  <div class="row justify-content-center mb-4 text-center">
+    <div class="col-md-3 mb-3">
+      <div class="card text-white bg-primary">
+        <div class="card-body">
+          <h5 class="card-title">Componentes</h5>
+          <p id="num_componentes" class="card-text display-4">{{ num_componentes }}</p>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-3 mb-3">
+      <div class="card text-white bg-success">
+        <div class="card-body">
+          <h5 class="card-title">Presentaciones</h5>
+          <p id="num_presentaciones" class="card-text display-4">{{ num_presentaciones }}</p>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-3 mb-3">
+      <div class="card text-white bg-secondary">
+        <div class="card-body">
+          <h5 class="card-title">Estado del Circuito</h5>
+          <p class="card-text">Conexión: <em>USB</em></p>
+          <p class="card-text">Fuente de energía: <em>Alimentación Por Cable</em></p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 🔥 Botón Control Gestual -->
+  <div class="row justify-content-center mb-4">
+    <div class="col-md-6">
+      <div class="card text-center p-4 shadow-sm">
+        <h5 class="mb-3">🎯 Control Gestual PowerPoint</h5>
+        <button id="btnToggle" class="btn btn-success btn-lg px-5 py-3">
+          Iniciar ▶
+        </button>
+        <p id="estadoSistema" class="mt-3 text-muted">Estado: Detenido 💤</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Gráfico y foto lado a lado -->
+  <div class="row mb-4">
+    <div class="col-md-6">
+      <div class="card p-3">
+        <h5>Historial de Conexiones</h5>
+        <canvas id="conexionesChart"></canvas>
+      </div>
+    </div>
+    <div class="col-md-6">
+      <div class="card p-3 text-center">
+  <h5>Foto del Circuito Terminado</h5>
+  <div class="d-flex justify-content-center">
+    <img 
+      src="{% static 'images/circuito_final.jpg' %}"
+      alt="Circuito Terminado"
+      class="img-fluid circuito-img"
+    >
+  </div>
+</div>
+
+<style>
+  .circuito-img {
+    max-width: 60%;
+    height: auto;
+    border-radius: 8px;
+    display: block;
+    margin: 0 auto; /* 💥 esto centra perfectamente */
+  }
+</style>
+    </div>
+  </div>
+
+  <!-- Navegación centrada -->
+  <div class="row justify-content-center">
+    <div class="col-md-2 mb-3">
+      <a href="{% url 'componentes' %}" class="btn btn-outline-primary w-100 py-3">Componentes</a>
+    </div>
+    <div class="col-md-2 mb-3">
+      <a href="{% url 'circuito' %}" class="btn btn-outline-primary w-100 py-3">Circuito</a>
+    </div>
+    <div class="col-md-2 mb-3">
+      <a href="{% url 'presentacion' %}" class="btn btn-outline-primary w-100 py-3">Presentaciones</a>
+    </div>
+    <div class="col-md-2 mb-3">
+      <a href="{% url 'calibracion' %}" class="btn btn-outline-primary w-100 py-3">Calibración</a>
+    </div>
+    <div class="col-md-2 mb-3">
+      <a href="{% url 'historial' %}" class="btn btn-outline-primary w-100 py-3">Historial</a>
+    </div>
+  </div>
+
+</div>
+
+<style>
+  #conexionesChart {
+    max-width: 100%;
+    height: 300px;
+  }
+</style>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+  // Datos para el gráfico
+  const conexionesLabels = {{ conexiones_labels|safe }};
+  const conexionesData = {{ conexiones_data|safe }};
+
+  const ctx = document.getElementById('conexionesChart').getContext('2d');
+  const conexionesChart = new Chart(ctx, {
+    type: 'line',
+    data: {
+      labels: conexionesLabels,
+      datasets: [{
+        label: 'Conexiones',
+        data: conexionesData,
+        backgroundColor: 'rgba(54, 162, 235, 0.2)',
+        borderColor: 'rgba(54, 162, 235, 1)',
+        borderWidth: 2,
+        fill: true,
+        tension: 0.3
+      }]
+    },
+    options: {
+      scales: {
+        y: {
+          beginAtZero: true,
+          precision: 0
+        }
+      }
+    }
+  });
+
+  // Actualizar conteos de componentes y presentaciones
+  function actualizarConteos() {
+    fetch('{% url "conteo_componentes_presentaciones" %}')
+      .then(response => response.json())
+      .then(data => {
+        document.getElementById('num_componentes').textContent = data.num_componentes;
+        document.getElementById('num_presentaciones').textContent = data.num_presentaciones;
+      })
+      .catch(error => {
+        console.error('Error al actualizar conteos:', error);
+      });
+  }
+
+  actualizarConteos();
+  setInterval(actualizarConteos, 5000);
+
+  // 🔥 Control del botón Iniciar/Detener
+  document.getElementById('btnToggle').addEventListener('click', async function() {
+    try {
+      const response = await fetch("{% url 'toggle' %}");  // ← CORREGIDO AQUÍ
+      const data = await response.json();
+
+      const btn = document.getElementById('btnToggle');
+      const estado = document.getElementById('estadoSistema');
+
+      if (data.status === "running") {  // ← CORREGIDO: usa "status" en vez de "running"
+        btn.innerText = "Detener ⛔";
+        btn.classList.remove("btn-success");
+        btn.classList.add("btn-danger");
+        estado.innerText = "Estado: Activo ✅";
+        estado.classList.remove("text-muted");
+        estado.classList.add("text-success");
+      } else if (data.status === "stopped") {  // ← CORREGIDO
+        btn.innerText = "Iniciar ▶";
+        btn.classList.remove("btn-danger");
+        btn.classList.add("btn-success");
+        estado.innerText = "Estado: Detenido 💤";
+        estado.classList.remove("text-success");
+        estado.classList.add("text-muted");
+      } else if (data.status === "error") {
+        alert('⚠️ Error: ' + data.message);
+      }
+    } catch (error) {
+      console.error('Error al cambiar estado del sistema:', error);
+      alert('⚠️ Error al comunicarse con el servidor');
+    }
+  });
+</script>
+{% endblock %}

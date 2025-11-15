@@ -1,0 +1,17 @@
+{
+  "offsets": {
+    "gx": 0.0,
+    "gy": 0.0,
+    "gz": 0.0
+  },
+  "umbrales": {
+    "DERECHA": 18000.0,
+    "IZQUIERDA": -18000.0,
+    "ARRIBA": 16000.0,
+    "RESET": 8000.0
+  },
+  "tiempos": {
+    "BLOQUEO": 1.2,
+    "DOBLE": 1.2
+  }
+}

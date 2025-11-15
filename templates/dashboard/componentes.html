@@ -1,0 +1,82 @@
+{% extends 'base.html' %}
+
+{% block title %}Dashboard - Componentes{% endblock %}
+
+{% block page_title %}Lista de Componentes{% endblock %}
+
+{% block content %}
+<div class="card p-4 mb-4">
+
+    <h5>Componentes existentes</h5>
+    {% if componentes %}
+    <table class="table align-items-center mb-0">
+        <thead>
+            <tr>
+                <th>Imagen</th>
+                <th>Nombre</th>
+                <th>Descripción</th>
+                <th>Acciones</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for comp in componentes %}
+            <tr>
+                <td>
+                    {% if comp.imagen %}
+                        <img src="{{ comp.imagen.url }}" alt="{{ comp.nombre }}" style="height: 50px;">
+                    {% else %}
+                        Sin imagen
+                    {% endif %}
+                </td>
+                <td>{{ comp.nombre }}</td>
+                <td>{{ comp.descripcion }}</td>
+                <td>
+                    <a href="{% url 'eliminar_componente' comp.pk %}" class="btn btn-danger btn-sm" onclick="return confirm('¿Seguro que quieres eliminar este componente?');" title="Eliminar">
+                        <i class="fas fa-trash"></i>
+                    </a>
+                </td>
+            </tr>
+            {% endfor %}
+            <tr>
+                <td colspan="4" class="text-center">
+                    <button id="btnMostrarForm" class="btn btn-primary">Agregar Componente</button>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    {% else %}
+    <p>No hay componentes agregados.</p>
+    <div class="text-center mt-3">
+        <button id="btnMostrarForm" class="btn btn-primary">Agregar Componente</button>
+    </div>
+    {% endif %}
+
+    <div id="formAgregar" style="display:none; margin-top: 20px;">
+        <h5>Agregar Componente</h5>
+        <form method="POST" enctype="multipart/form-data">
+            {% csrf_token %}
+            {{ form.as_p }}
+            <button type="submit" class="btn btn-success">Agregar</button>
+            <button type="button" id="btnCancelar" class="btn btn-secondary ms-2">Cancelar</button>
+        </form>
+    </div>
+
+</div>
+
+<script>
+    const btnMostrarForm = document.getElementById('btnMostrarForm');
+    const formAgregar = document.getElementById('formAgregar');
+    const btnCancelar = document.getElementById('btnCancelar');
+
+    btnMostrarForm.addEventListener('click', () => {
+        formAgregar.style.display = 'block';
+        btnMostrarForm.style.display = 'none';
+        window.scrollTo({ top: formAgregar.offsetTop - 20, behavior: 'smooth' });
+    });
+
+    btnCancelar.addEventListener('click', () => {
+        formAgregar.style.display = 'none';
+        btnMostrarForm.style.display = 'inline-block';
+    });
+</script>
+{% endblock %}

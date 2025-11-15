@@ -1,0 +1,79 @@
+{% extends 'base.html' %}
+
+{% block title %}Dashboard - Subir Presentación{% endblock %}
+
+{% block page_title %}Subir Presentación{% endblock %}
+
+{% block content %}
+<div class="card p-4 mb-4">
+
+    <h5>Archivos subidos</h5>
+    {% if archivos %}
+    <table class="table align-items-center mb-0">
+        <thead>
+            <tr>
+                <th>Archivo</th>
+                <th>Fecha de subida</th>
+                <th>Acciones</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for archivo in archivos %}
+            <tr>
+                <td>
+                    <a href="{{ archivo.archivo.url }}" target="_blank">{{ archivo.archivo.name|slice:"13:" }}</a>
+                </td>
+                <td>{{ archivo.fecha_subida|date:"d/m/Y H:i" }}</td>
+                <td>
+                    <a href="{{ archivo.archivo.url }}" target="_blank" class="btn btn-info btn-sm me-1" title="Abrir/Descargar">
+                        <i class="fas fa-download"></i>
+                    </a>
+                    <a href="{% url 'eliminar_presentacion' archivo.pk %}" class="btn btn-danger btn-sm" onclick="return confirm('¿Seguro que quieres eliminar este archivo?');" title="Eliminar">
+                        <i class="fas fa-trash"></i>
+                    </a>
+                </td>
+            </tr>
+            {% endfor %}
+            <tr>
+                <td colspan="3" class="text-center">
+                    <button id="btnMostrarForm" class="btn btn-primary">Subir Presentación</button>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    {% else %}
+    <p>No hay archivos subidos.</p>
+    <div class="text-center mt-3">
+        <button id="btnMostrarForm" class="btn btn-primary">Subir Presentación</button>
+    </div>
+    {% endif %}
+
+    <div id="formSubir" style="display:none; margin-top: 20px;">
+        <h5>Subir archivo</h5>
+        <form method="POST" enctype="multipart/form-data">
+            {% csrf_token %}
+            {{ form.as_p }}
+            <button type="submit" class="btn btn-success">Subir</button>
+            <button type="button" id="btnCancelar" class="btn btn-secondary ms-2">Cancelar</button>
+        </form>
+    </div>
+
+</div>
+
+<script>
+    const btnMostrarForm = document.getElementById('btnMostrarForm');
+    const formSubir = document.getElementById('formSubir');
+    const btnCancelar = document.getElementById('btnCancelar');
+
+    btnMostrarForm.addEventListener('click', () => {
+        formSubir.style.display = 'block';
+        btnMostrarForm.style.display = 'none';
+        window.scrollTo({ top: formSubir.offsetTop - 20, behavior: 'smooth' });
+    });
+
+    btnCancelar.addEventListener('click', () => {
+        formSubir.style.display = 'none';
+        btnMostrarForm.style.display = 'inline-block';
+    });
+</script>
+{% endblock %}
