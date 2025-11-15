@@ -31,22 +31,39 @@ def iniciar_sesion():
     global _sesion_activa, _gestos
     _sesion_activa = time.time()
     _gestos = 0
-    print("[Historial] Sesión iniciada")
+
+    # Crear nueva sesión explícitamente
+    data = _leer_historial()
+    nueva_sesion = {
+        "inicio": datetime.now().strftime("%Y-%m-%d %H:%M:%S"),
+        "fin": None,
+        "duracion_segundos": None,
+        "total_gestos": 0,
+        "detalles": []
+    }
+    data.append(nueva_sesion)
+    _guardar_historial(data)
+
+    print(f"[Historial] Nueva sesión iniciada (total sesiones: {len(data)})")
 
 def registrar_evento(evento, gx, gz, accion):
-    """Registra cada gesto"""
+    """Registra cada gesto en la sesión actual"""
     global _gestos
     _gestos += 1
 
-    # Guarda también un pequeño log por gesto
     data = _leer_historial()
-    if not data or "detalles" not in data[-1]:
+    
+    # Si no hay sesiones (por si acaso), crear una
+    if not data:
         data.append({
             "inicio": datetime.now().strftime("%Y-%m-%d %H:%M:%S"),
-            "detalles": [],
-            "total_gestos": 0
+            "fin": None,
+            "duracion_segundos": None,
+            "total_gestos": 0,
+            "detalles": []
         })
 
+    # Registrar el gesto en la ÚLTIMA sesión (la activa)
     evento_data = {
         "hora": datetime.now().strftime("%H:%M:%S"),
         "evento": evento,
@@ -61,16 +78,28 @@ def registrar_evento(evento, gx, gz, accion):
 def cerrar_sesion():
     """Cierra la sesión actual y guarda resumen"""
     global _sesion_activa, _gestos
-    if _sesion_activa is None:
-        return
 
     data = _leer_historial()
-    if data:
-        duracion = round(time.time() - _sesion_activa, 2)
-        data[-1]["duracion_segundos"] = duracion
-        data[-1]["fin"] = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
-        _guardar_historial(data)
+    if not data:
+        print("[Historial] No hay sesiones para cerrar")
+        return
 
-    print(f"[Historial] Sesión cerrada, {_gestos} gestos, {duracion}s.")
+    # Si nunca se llamó a iniciar_sesion correctamente
+    if _sesion_activa is None:
+        # Marcar igualmente fin si la última sesión no tiene fin
+        if data[-1].get("fin") is None:
+            data[-1]["fin"] = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
+            if data[-1].get("duracion_segundos") is None:
+                data[-1]["duracion_segundos"] = 0
+            _guardar_historial(data)
+            print("[Historial] Sesión cerrada (sin tiempo activo)")
+        return
+
+    duracion = round(time.time() - _sesion_activa, 2)
+    data[-1]["duracion_segundos"] = duracion
+    data[-1]["fin"] = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
+    _guardar_historial(data)
+
+    print(f"[Historial] Sesión cerrada: {_gestos} gestos, {duracion}s")
     _sesion_activa = None
     _gestos = 0

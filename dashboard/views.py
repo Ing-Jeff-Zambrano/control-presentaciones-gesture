@@ -89,6 +89,10 @@ def historial(request):
     total_sesiones = len(sesiones)
     total_gestos = sum(s.get("total_gestos", 0) for s in sesiones)
 
+    # Agregar numero real (1,2,3...) según orden de creación
+    for idx, ses in enumerate(sesiones):
+        ses["numero"] = idx + 1
+
     return render(request, "dashboard/historial.html", {
         "sesiones": sesiones,
         "total_sesiones": total_sesiones,
@@ -182,6 +186,12 @@ def toggle(request):
         try:
             script_path = os.path.join(os.path.dirname(__file__), "controller_runtime.py")
             log_path = os.path.join(os.path.dirname(__file__), "controller.log")
+            stop_file = os.path.join(os.path.dirname(__file__), "controller_stop.flag")
+
+            # Limpiar archivo de stop previo si existe
+            if os.path.exists(stop_file):
+                os.remove(stop_file)
+                print("[INFO] Archivo de stop previo eliminado")
 
             if not os.path.exists(script_path):
                 print(f"[ERR] No existe {script_path}")
@@ -238,23 +248,63 @@ def toggle(request):
         print("=== DETENIENDO CONTROLADOR ===")
         sys.stdout.flush()
         try:
+            stop_file = os.path.join(os.path.dirname(__file__), "controller_stop.flag")
+            
             if process.poll() is None:
-                # Enviar señal para finalizar proceso sin colgar la app
-                process.terminate()
+                # Crear archivo de señal para cierre limpio
                 try:
-                    process.wait(timeout=3)
+                    with open(stop_file, "w", encoding="utf-8") as f:
+                        f.write("stop")
+                    print("[INFO] Archivo de stop creado, esperando cierre limpio...")
+                    sys.stdout.flush()
+                except Exception as e:
+                    print(f"[WARN] Error al crear archivo de stop: {e}")
+                    sys.stdout.flush()
+                
+                # Esperar a que el proceso termine limpiamente (máximo 5 segundos)
+                try:
+                    process.wait(timeout=5)
+                    print("[OK] Proceso terminado limpiamente")
+                    sys.stdout.flush()
                 except subprocess.TimeoutExpired:
-                    print("[WARN] Proceso no respondió, forzando cierre...")
-                    process.kill()
+                    print("[WARN] Timeout esperando cierre limpio, forzando terminación...")
+                    sys.stdout.flush()
+                    process.terminate()
+                    try:
+                        process.wait(timeout=3)
+                    except subprocess.TimeoutExpired:
+                        print("[WARN] Proceso no respondió a terminate(), forzando kill...")
+                        sys.stdout.flush()
+                        process.kill()
+            
+            # Limpiar archivo de stop
+            if os.path.exists(stop_file):
+                try:
+                    os.remove(stop_file)
+                    print("[INFO] Archivo de stop eliminado")
+                    sys.stdout.flush()
+                except Exception as e:
+                    print(f"[WARN] Error al eliminar archivo de stop: {e}")
+                    sys.stdout.flush()
 
             process = None
             process_pid = None
             print("[OK] Controlador detenido correctamente.")
             sys.stdout.flush()
             return JsonResponse({"status": "stopped"})
+            
         except Exception as e:
             import traceback
             print("[ERR] al detener controlador:")
             traceback.print_exc()
             sys.stdout.flush()
+            
+            # Intentar limpiar archivo de stop incluso si hay error
+            stop_file = os.path.join(os.path.dirname(__file__), "controller_stop.flag")
+            if os.path.exists(stop_file):
+                try:
+                    os.remove(stop_file)
+                except:
+                    pass
+            
             return JsonResponse({"status": "error", "message": str(e)})

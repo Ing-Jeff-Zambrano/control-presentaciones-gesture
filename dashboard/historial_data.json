@@ -1,1544 +1,256 @@
 [
   {
-    "inicio": "2025-11-11 11:02:25",
-    "fin": null,
-    "duracion": null,
-    "total_gestos": 0,
-    "gestos": []
-  },
-  {
-    "inicio": "2025-11-11 11:05:21",
-    "fin": "2025-11-11 11:07:42",
-    "duracion": "2m 21s",
-    "total_gestos": 11,
-    "gestos": [
+    "inicio": "2025-11-15 06:37:18",
+    "fin": "2025-11-15 06:37:47",
+    "duracion_segundos": 29.76,
+    "total_gestos": 10,
+    "detalles": [
       {
-        "timestamp": "11:05:26",
-        "evento": "NEXT",
-        "gx": -12146,
-        "gz": 32767,
-        "action": "Siguiente diapositiva"
-      },
-      {
-        "timestamp": "11:05:27",
-        "evento": "TOGGLE_BW",
-        "gx": -18954,
-        "gz": 31045,
-        "action": "Pantalla negra/blanca"
-      },
-      {
-        "timestamp": "11:05:29",
-        "evento": "NEXT",
-        "gx": -16470,
-        "gz": 32767,
-        "action": "Siguiente diapositiva"
-      },
-      {
-        "timestamp": "11:05:30",
-        "evento": "PREV",
-        "gx": 11107,
-        "gz": -32768,
-        "action": "Diapositiva anterior"
-      },
-      {
-        "timestamp": "11:05:33",
-        "evento": "NEXT",
-        "gx": -794,
-        "gz": 32295,
-        "action": "Siguiente diapositiva"
-      },
-      {
-        "timestamp": "11:05:34",
-        "evento": "TOGGLE_BW",
-        "gx": -7324,
-        "gz": 32767,
-        "action": "Pantalla negra/blanca"
-      },
-      {
-        "timestamp": "11:05:36",
-        "evento": "NEXT",
-        "gx": -2288,
-        "gz": 32767,
-        "action": "Siguiente diapositiva"
-      },
-      {
-        "timestamp": "11:05:44",
-        "evento": "NEXT",
-        "gx": -1393,
-        "gz": 32767,
-        "action": "Siguiente diapositiva"
-      },
-      {
-        "timestamp": "11:05:47",
+        "hora": "06:37:19",
         "evento": "START",
-        "gx": 29859,
-        "gz": 9823,
-        "action": "Iniciar presentación"
+        "gx": 32767,
+        "gz": 1439,
+        "accion": "Iniciar presentación"
       },
       {
-        "timestamp": "11:05:49",
+        "hora": "06:37:26",
+        "evento": "NEXT",
+        "gx": -2043,
+        "gz": -19818,
+        "accion": "Siguiente diapositiva"
+      },
+      {
+        "hora": "06:37:28",
         "evento": "PREV",
-        "gx": 9238,
-        "gz": -29582,
-        "action": "Diapositiva anterior"
+        "gx": -5090,
+        "gz": 18603,
+        "accion": "Diapositiva anterior"
       },
       {
-        "timestamp": "11:05:50",
+        "hora": "06:37:33",
+        "evento": "NEXT",
+        "gx": -8487,
+        "gz": -24733,
+        "accion": "Siguiente diapositiva"
+      },
+      {
+        "hora": "06:37:34",
+        "evento": "NEXT",
+        "gx": -10019,
+        "gz": -22431,
+        "accion": "Siguiente diapositiva"
+      },
+      {
+        "hora": "06:37:36",
+        "evento": "PREV",
+        "gx": -6964,
+        "gz": 19015,
+        "accion": "Diapositiva anterior"
+      },
+      {
+        "hora": "06:37:36",
+        "evento": "TOGGLE_BW",
+        "gx": -17772,
+        "gz": 28477,
+        "accion": "Pantalla negra/blanca"
+      },
+      {
+        "hora": "06:37:38",
+        "evento": "PREV",
+        "gx": -24112,
+        "gz": 29638,
+        "accion": "Diapositiva anterior"
+      },
+      {
+        "hora": "06:37:41",
+        "evento": "NEXT",
+        "gx": -14658,
+        "gz": -23570,
+        "accion": "Siguiente diapositiva"
+      },
+      {
+        "hora": "06:37:42",
         "evento": "CLOSE",
-        "gx": -5509,
-        "gz": -32768,
-        "action": "Cerrar presentación"
+        "gx": -4512,
+        "gz": -28956,
+        "accion": "Cerrar presentación"
       }
     ]
   },
   {
-    "inicio": "2025-11-11 11:17:30",
+    "inicio": "2025-11-15 06:38:15",
+    "fin": "2025-11-15 06:39:03",
+    "duracion_segundos": 47.8,
+    "total_gestos": 24,
     "detalles": [
       {
-        "hora": "11:17:30",
-        "evento": "NEXT",
-        "gx": 17507,
-        "gz": 30710,
-        "accion": "Siguiente diapositiva"
-      },
-      {
-        "hora": "11:17:36",
-        "evento": "NEXT",
-        "gx": -2400,
-        "gz": 32767,
-        "accion": "Siguiente diapositiva"
-      },
-      {
-        "hora": "11:17:39",
-        "evento": "NEXT",
-        "gx": -18185,
-        "gz": 32767,
-        "accion": "Siguiente diapositiva"
-      },
-      {
-        "hora": "11:17:41",
-        "evento": "PREV",
-        "gx": 10318,
-        "gz": -32768,
-        "accion": "Diapositiva anterior"
-      },
-      {
-        "hora": "11:17:41",
-        "evento": "NEXT",
-        "gx": -21247,
-        "gz": 32767,
-        "accion": "Siguiente diapositiva"
-      },
-      {
-        "hora": "11:17:42",
-        "evento": "TOGGLE_BW",
-        "gx": 3489,
-        "gz": 32767,
-        "accion": "Pantalla negra/blanca"
-      },
-      {
-        "hora": "11:17:44",
-        "evento": "NEXT",
-        "gx": -1233,
-        "gz": 31945,
-        "accion": "Siguiente diapositiva"
-      },
-      {
-        "hora": "11:17:46",
-        "evento": "NEXT",
-        "gx": -3558,
-        "gz": 28941,
-        "accion": "Siguiente diapositiva"
-      },
-      {
-        "hora": "11:17:48",
-        "evento": "NEXT",
-        "gx": 5321,
-        "gz": 32767,
-        "accion": "Siguiente diapositiva"
-      },
-      {
-        "hora": "11:17:49",
-        "evento": "PREV",
-        "gx": -3879,
-        "gz": -32768,
-        "accion": "Diapositiva anterior"
-      },
-      {
-        "hora": "11:17:50",
-        "evento": "CLOSE",
-        "gx": -1447,
-        "gz": -32739,
-        "accion": "Cerrar presentación"
-      },
-      {
-        "hora": "11:17:54",
+        "hora": "06:38:15",
         "evento": "START",
         "gx": 32767,
-        "gz": 15169,
+        "gz": 10007,
         "accion": "Iniciar presentación"
       },
       {
-        "hora": "11:17:59",
+        "hora": "06:38:18",
+        "evento": "NEXT",
+        "gx": 5267,
+        "gz": -24008,
+        "accion": "Siguiente diapositiva"
+      },
+      {
+        "hora": "06:38:20",
+        "evento": "NEXT",
+        "gx": 2702,
+        "gz": -18327,
+        "accion": "Siguiente diapositiva"
+      },
+      {
+        "hora": "06:38:22",
+        "evento": "NEXT",
+        "gx": 14642,
+        "gz": -21152,
+        "accion": "Siguiente diapositiva"
+      },
+      {
+        "hora": "06:38:24",
         "evento": "PREV",
-        "gx": 3368,
-        "gz": -32768,
+        "gx": -17325,
+        "gz": 29580,
         "accion": "Diapositiva anterior"
       },
       {
-        "hora": "11:18:00",
-        "evento": "CLOSE",
-        "gx": 4200,
-        "gz": -32768,
-        "accion": "Cerrar presentación"
-      },
-      {
-        "hora": "12:00:13",
-        "evento": "START",
-        "gx": 32767,
-        "gz": -9371,
-        "accion": "Iniciar presentación"
-      },
-      {
-        "hora": "12:00:22",
-        "evento": "START",
-        "gx": 32767,
-        "gz": -4037,
-        "accion": "Iniciar presentación"
-      },
-      {
-        "hora": "12:00:24",
-        "evento": "START",
-        "gx": 32767,
-        "gz": -10666,
-        "accion": "Iniciar presentación"
-      },
-      {
-        "hora": "12:00:25",
-        "evento": "START",
-        "gx": 28920,
-        "gz": -5638,
-        "accion": "Iniciar presentación"
-      },
-      {
-        "hora": "12:00:28",
+        "hora": "06:38:28",
         "evento": "NEXT",
-        "gx": 14266,
-        "gz": 29052,
+        "gx": 8544,
+        "gz": -25066,
         "accion": "Siguiente diapositiva"
       },
       {
-        "hora": "12:00:37",
+        "hora": "06:38:31",
+        "evento": "NEXT",
+        "gx": -1757,
+        "gz": -28795,
+        "accion": "Siguiente diapositiva"
+      },
+      {
+        "hora": "06:38:33",
+        "evento": "NEXT",
+        "gx": -983,
+        "gz": -32767,
+        "accion": "Siguiente diapositiva"
+      },
+      {
+        "hora": "06:38:35",
+        "evento": "NEXT",
+        "gx": -5706,
+        "gz": -32767,
+        "accion": "Siguiente diapositiva"
+      },
+      {
+        "hora": "06:38:36",
         "evento": "PREV",
-        "gx": -11333,
-        "gz": -32768,
-        "accion": "Diapositiva anterior"
-      },
-      {
-        "hora": "12:00:45",
-        "evento": "START",
-        "gx": 29789,
-        "gz": -3792,
-        "accion": "Iniciar presentación"
-      },
-      {
-        "hora": "12:00:47",
-        "evento": "NEXT",
-        "gx": 2662,
-        "gz": 30571,
-        "accion": "Siguiente diapositiva"
-      },
-      {
-        "hora": "12:00:53",
-        "evento": "NEXT",
-        "gx": -2896,
-        "gz": 29252,
-        "accion": "Siguiente diapositiva"
-      },
-      {
-        "hora": "12:00:59",
-        "evento": "NEXT",
-        "gx": 5444,
-        "gz": 28275,
-        "accion": "Siguiente diapositiva"
-      },
-      {
-        "hora": "12:01:01",
-        "evento": "PREV",
-        "gx": -6212,
-        "gz": -32768,
-        "accion": "Diapositiva anterior"
-      },
-      {
-        "hora": "12:01:03",
-        "evento": "PREV",
-        "gx": -7203,
-        "gz": -31453,
-        "accion": "Diapositiva anterior"
-      },
-      {
-        "hora": "12:01:07",
-        "evento": "NEXT",
-        "gx": -8818,
-        "gz": 32767,
-        "accion": "Siguiente diapositiva"
-      },
-      {
-        "hora": "12:01:08",
-        "evento": "TOGGLE_BW",
-        "gx": -13830,
-        "gz": 32767,
-        "accion": "Pantalla negra/blanca"
-      },
-      {
-        "hora": "12:01:11",
-        "evento": "NEXT",
-        "gx": 3074,
-        "gz": 31971,
-        "accion": "Siguiente diapositiva"
-      },
-      {
-        "hora": "12:04:26",
-        "evento": "START",
-        "gx": 22602,
-        "gz": -1693,
-        "accion": "Iniciar presentación"
-      },
-      {
-        "hora": "12:04:28",
-        "evento": "NEXT",
-        "gx": 7427,
-        "gz": 19554,
-        "accion": "Siguiente diapositiva"
-      },
-      {
-        "hora": "12:04:29",
-        "evento": "NEXT",
-        "gx": 7429,
-        "gz": 19195,
-        "accion": "Siguiente diapositiva"
-      },
-      {
-        "hora": "12:04:30",
-        "evento": "PREV",
-        "gx": -3109,
-        "gz": -19811,
-        "accion": "Diapositiva anterior"
-      },
-      {
-        "hora": "12:04:33",
-        "evento": "NEXT",
-        "gx": 4885,
-        "gz": 20701,
-        "accion": "Siguiente diapositiva"
-      },
-      {
-        "hora": "12:04:34",
-        "evento": "TOGGLE_BW",
-        "gx": 4197,
-        "gz": 24600,
-        "accion": "Pantalla negra/blanca"
-      },
-      {
-        "hora": "12:04:36",
-        "evento": "NEXT",
-        "gx": 7700,
-        "gz": 24716,
-        "accion": "Siguiente diapositiva"
-      },
-      {
-        "hora": "12:04:38",
-        "evento": "NEXT",
-        "gx": 8822,
-        "gz": 24274,
-        "accion": "Siguiente diapositiva"
-      },
-      {
-        "hora": "12:04:42",
-        "evento": "NEXT",
-        "gx": -2467,
-        "gz": 22387,
-        "accion": "Siguiente diapositiva"
-      },
-      {
-        "hora": "12:04:44",
-        "evento": "PREV",
-        "gx": -3542,
-        "gz": -18773,
-        "accion": "Diapositiva anterior"
-      },
-      {
-        "hora": "12:04:46",
-        "evento": "PREV",
-        "gx": -3062,
-        "gz": -20670,
-        "accion": "Diapositiva anterior"
-      },
-      {
-        "hora": "12:04:47",
-        "evento": "CLOSE",
-        "gx": -4060,
-        "gz": -22035,
-        "accion": "Cerrar presentación"
-      },
-      {
-        "hora": "12:04:50",
-        "evento": "START",
-        "gx": 23423,
-        "gz": -2731,
-        "accion": "Iniciar presentación"
-      },
-      {
-        "hora": "12:04:54",
-        "evento": "NEXT",
-        "gx": -1548,
-        "gz": 19886,
-        "accion": "Siguiente diapositiva"
-      },
-      {
-        "hora": "12:04:57",
-        "evento": "NEXT",
-        "gx": -1790,
-        "gz": 19003,
-        "accion": "Siguiente diapositiva"
-      },
-      {
-        "hora": "12:05:01",
-        "evento": "NEXT",
-        "gx": 71,
-        "gz": 19664,
-        "accion": "Siguiente diapositiva"
-      },
-      {
-        "hora": "12:05:03",
-        "evento": "PREV",
-        "gx": 4888,
-        "gz": -19433,
-        "accion": "Diapositiva anterior"
-      },
-      {
-        "hora": "12:05:05",
-        "evento": "PREV",
-        "gx": 4728,
-        "gz": -20888,
-        "accion": "Diapositiva anterior"
-      },
-      {
-        "hora": "12:05:06",
-        "evento": "CLOSE",
-        "gx": -414,
-        "gz": -22292,
-        "accion": "Cerrar presentación"
-      },
-      {
-        "hora": "12:05:07",
-        "evento": "START",
-        "gx": 32767,
-        "gz": -6554,
-        "accion": "Iniciar presentación"
-      },
-      {
-        "hora": "12:05:11",
-        "evento": "NEXT",
-        "gx": 2507,
-        "gz": 18703,
-        "accion": "Siguiente diapositiva"
-      },
-      {
-        "hora": "12:05:12",
-        "evento": "TOGGLE_BW",
-        "gx": 3000,
-        "gz": 18242,
-        "accion": "Pantalla negra/blanca"
-      },
-      {
-        "hora": "12:05:14",
-        "evento": "NEXT",
-        "gx": -6569,
-        "gz": 27545,
-        "accion": "Siguiente diapositiva"
-      },
-      {
-        "hora": "12:06:54",
-        "evento": "START",
-        "gx": 22069,
-        "gz": 1518,
-        "accion": "Iniciar presentación"
-      },
-      {
-        "hora": "12:06:58",
-        "evento": "NEXT",
-        "gx": 2750,
-        "gz": 18787,
-        "accion": "Siguiente diapositiva"
-      },
-      {
-        "hora": "12:07:01",
-        "evento": "NEXT",
-        "gx": -2823,
-        "gz": 20146,
-        "accion": "Siguiente diapositiva"
-      },
-      {
-        "hora": "12:07:04",
-        "evento": "PREV",
-        "gx": -14037,
-        "gz": -22935,
-        "accion": "Diapositiva anterior"
-      },
-      {
-        "hora": "12:07:06",
-        "evento": "PREV",
-        "gx": -5883,
-        "gz": -21186,
-        "accion": "Diapositiva anterior"
-      },
-      {
-        "hora": "12:07:13",
-        "evento": "NEXT",
-        "gx": -4599,
-        "gz": 22012,
-        "accion": "Siguiente diapositiva"
-      },
-      {
-        "hora": "12:07:14",
-        "evento": "TOGGLE_BW",
-        "gx": -1800,
-        "gz": 21140,
-        "accion": "Pantalla negra/blanca"
-      },
-      {
-        "hora": "12:07:18",
-        "evento": "NEXT",
-        "gx": 14496,
-        "gz": 20965,
-        "accion": "Siguiente diapositiva"
-      },
-      {
-        "hora": "12:07:20",
-        "evento": "PREV",
-        "gx": -12203,
-        "gz": -23175,
-        "accion": "Diapositiva anterior"
-      },
-      {
-        "hora": "12:07:21",
-        "evento": "PREV",
-        "gx": -10095,
-        "gz": -28677,
-        "accion": "Diapositiva anterior"
-      },
-      {
-        "hora": "12:07:22",
-        "evento": "CLOSE",
-        "gx": -12509,
-        "gz": -20789,
-        "accion": "Cerrar presentación"
-      },
-      {
-        "hora": "12:07:32",
-        "evento": "START",
-        "gx": 25056,
-        "gz": -6371,
-        "accion": "Iniciar presentación"
-      },
-      {
-        "hora": "12:07:34",
-        "evento": "NEXT",
-        "gx": 6142,
-        "gz": 20649,
-        "accion": "Siguiente diapositiva"
-      },
-      {
-        "hora": "12:07:37",
-        "evento": "NEXT",
-        "gx": 4801,
-        "gz": 18776,
-        "accion": "Siguiente diapositiva"
-      },
-      {
-        "hora": "12:07:39",
-        "evento": "PREV",
-        "gx": -7193,
-        "gz": -21301,
-        "accion": "Diapositiva anterior"
-      },
-      {
-        "hora": "12:07:42",
-        "evento": "PREV",
-        "gx": -17884,
-        "gz": -30848,
-        "accion": "Diapositiva anterior"
-      },
-      {
-        "hora": "12:07:44",
-        "evento": "CLOSE",
-        "gx": -13837,
-        "gz": -21171,
-        "accion": "Cerrar presentación"
-      },
-      {
-        "hora": "13:37:35",
-        "evento": "START",
-        "gx": 25860,
-        "gz": -4247,
-        "accion": "Iniciar presentación"
-      },
-      {
-        "hora": "13:37:37",
-        "evento": "NEXT",
-        "gx": -5735,
-        "gz": 20828,
-        "accion": "Siguiente diapositiva"
-      },
-      {
-        "hora": "13:37:43",
-        "evento": "NEXT",
-        "gx": -5221,
-        "gz": 19873,
-        "accion": "Siguiente diapositiva"
-      },
-      {
-        "hora": "13:37:46",
-        "evento": "NEXT",
-        "gx": -4965,
-        "gz": 26310,
-        "accion": "Siguiente diapositiva"
-      },
-      {
-        "hora": "13:37:49",
-        "evento": "PREV",
-        "gx": -2375,
-        "gz": -18674,
-        "accion": "Diapositiva anterior"
-      },
-      {
-        "hora": "13:37:53",
-        "evento": "NEXT",
-        "gx": -10863,
-        "gz": 23669,
-        "accion": "Siguiente diapositiva"
-      },
-      {
-        "hora": "13:37:59",
-        "evento": "PREV",
-        "gx": -6435,
-        "gz": -18832,
-        "accion": "Diapositiva anterior"
-      },
-      {
-        "hora": "13:38:00",
-        "evento": "NEXT",
-        "gx": -7953,
-        "gz": 25832,
-        "accion": "Siguiente diapositiva"
-      },
-      {
-        "hora": "13:38:00",
-        "evento": "TOGGLE_BW",
-        "gx": -7752,
-        "gz": 23205,
-        "accion": "Pantalla negra/blanca"
-      },
-      {
-        "hora": "13:38:06",
-        "evento": "NEXT",
-        "gx": 6417,
-        "gz": 23616,
-        "accion": "Siguiente diapositiva"
-      },
-      {
-        "hora": "13:38:08",
-        "evento": "PREV",
-        "gx": -5810,
-        "gz": -23203,
-        "accion": "Diapositiva anterior"
-      },
-      {
-        "hora": "13:38:11",
-        "evento": "NEXT",
-        "gx": 11068,
-        "gz": 19661,
-        "accion": "Siguiente diapositiva"
-      },
-      {
-        "hora": "13:38:18",
-        "evento": "START",
-        "gx": 32767,
-        "gz": -5822,
-        "accion": "Iniciar presentación"
-      },
-      {
-        "hora": "13:38:18",
-        "evento": "START",
-        "gx": 21553,
-        "gz": -2508,
-        "accion": "Iniciar presentación"
-      },
-      {
-        "hora": "13:38:32",
-        "evento": "PREV",
-        "gx": -14848,
-        "gz": -25829,
-        "accion": "Diapositiva anterior"
-      },
-      {
-        "hora": "13:38:33",
-        "evento": "PREV",
-        "gx": -970,
-        "gz": -19003,
-        "accion": "Diapositiva anterior"
-      },
-      {
-        "hora": "13:38:34",
-        "evento": "CLOSE",
-        "gx": -10093,
-        "gz": -18937,
-        "accion": "Cerrar presentación"
-      },
-      {
-        "hora": "13:38:41",
-        "evento": "START",
-        "gx": 24876,
-        "gz": -4044,
-        "accion": "Iniciar presentación"
-      },
-      {
-        "hora": "13:38:47",
-        "evento": "PREV",
-        "gx": -23350,
-        "gz": -20701,
-        "accion": "Diapositiva anterior"
-      },
-      {
-        "hora": "13:38:50",
-        "evento": "NEXT",
-        "gx": 3829,
-        "gz": 25580,
-        "accion": "Siguiente diapositiva"
-      },
-      {
-        "hora": "13:38:52",
-        "evento": "NEXT",
-        "gx": 12504,
-        "gz": 19746,
-        "accion": "Siguiente diapositiva"
-      },
-      {
-        "hora": "13:38:57",
-        "evento": "NEXT",
-        "gx": 2389,
-        "gz": 18096,
-        "accion": "Siguiente diapositiva"
-      },
-      {
-        "hora": "13:39:00",
-        "evento": "PREV",
-        "gx": -19148,
-        "gz": -20348,
-        "accion": "Diapositiva anterior"
-      },
-      {
-        "hora": "13:39:01",
-        "evento": "CLOSE",
-        "gx": -32768,
-        "gz": -22917,
-        "accion": "Cerrar presentación"
-      },
-      {
-        "hora": "13:39:05",
-        "evento": "START",
-        "gx": 32767,
-        "gz": -7951,
-        "accion": "Iniciar presentación"
-      },
-      {
-        "hora": "13:39:07",
-        "evento": "NEXT",
-        "gx": 4776,
-        "gz": 28824,
-        "accion": "Siguiente diapositiva"
-      },
-      {
-        "hora": "13:39:08",
-        "evento": "TOGGLE_BW",
-        "gx": 8932,
-        "gz": 21818,
-        "accion": "Pantalla negra/blanca"
-      },
-      {
-        "hora": "13:39:11",
-        "evento": "NEXT",
-        "gx": 4826,
-        "gz": 24213,
-        "accion": "Siguiente diapositiva"
-      },
-      {
-        "hora": "14:27:54",
-        "evento": "START",
-        "gx": 32767,
-        "gz": -11533,
-        "accion": "Iniciar presentación"
-      },
-      {
-        "hora": "14:27:56",
-        "evento": "NEXT",
-        "gx": -6195,
-        "gz": 19069,
-        "accion": "Siguiente diapositiva"
-      },
-      {
-        "hora": "14:27:59",
-        "evento": "NEXT",
-        "gx": -10889,
-        "gz": 25824,
-        "accion": "Siguiente diapositiva"
-      },
-      {
-        "hora": "14:28:00",
-        "evento": "PREV",
-        "gx": -5925,
-        "gz": -20338,
-        "accion": "Diapositiva anterior"
-      },
-      {
-        "hora": "14:28:04",
-        "evento": "NEXT",
-        "gx": -10063,
-        "gz": 22941,
-        "accion": "Siguiente diapositiva"
-      },
-      {
-        "hora": "14:28:05",
-        "evento": "TOGGLE_BW",
-        "gx": -7460,
-        "gz": 20745,
-        "accion": "Pantalla negra/blanca"
-      },
-      {
-        "hora": "14:28:08",
-        "evento": "NEXT",
-        "gx": -11334,
+        "gx": -10099,
         "gz": 24333,
-        "accion": "Siguiente diapositiva"
-      },
-      {
-        "hora": "14:28:12",
-        "evento": "PREV",
-        "gx": -6891,
-        "gz": -20748,
         "accion": "Diapositiva anterior"
       },
       {
-        "hora": "14:28:12",
-        "evento": "CLOSE",
-        "gx": -4993,
-        "gz": -32768,
-        "accion": "Cerrar presentación"
-      },
-      {
-        "hora": "14:29:26",
-        "evento": "START",
-        "gx": 21035,
-        "gz": -3848,
-        "accion": "Iniciar presentación"
-      },
-      {
-        "hora": "14:29:30",
-        "evento": "PREV",
-        "gx": -8218,
-        "gz": -25216,
-        "accion": "Diapositiva anterior"
-      },
-      {
-        "hora": "14:29:31",
-        "evento": "CLOSE",
-        "gx": -6805,
-        "gz": -18061,
-        "accion": "Cerrar presentación"
-      },
-      {
-        "hora": "14:29:32",
-        "evento": "START",
-        "gx": 24865,
-        "gz": -3208,
-        "accion": "Iniciar presentación"
-      },
-      {
-        "hora": "14:29:35",
-        "evento": "PREV",
-        "gx": -9401,
-        "gz": -23593,
-        "accion": "Diapositiva anterior"
-      },
-      {
-        "hora": "14:29:35",
-        "evento": "CLOSE",
-        "gx": -6189,
-        "gz": -30743,
-        "accion": "Cerrar presentación"
-      },
-      {
-        "hora": "14:29:38",
-        "evento": "START",
-        "gx": 32767,
-        "gz": -8298,
-        "accion": "Iniciar presentación"
-      },
-      {
-        "hora": "14:29:39",
-        "evento": "NEXT",
-        "gx": -5652,
-        "gz": 19946,
-        "accion": "Siguiente diapositiva"
-      },
-      {
-        "hora": "14:29:41",
-        "evento": "NEXT",
-        "gx": -7568,
-        "gz": 23614,
-        "accion": "Siguiente diapositiva"
-      },
-      {
-        "hora": "14:29:43",
-        "evento": "PREV",
-        "gx": -13176,
-        "gz": -25531,
-        "accion": "Diapositiva anterior"
-      },
-      {
-        "hora": "14:29:45",
-        "evento": "PREV",
-        "gx": -18527,
-        "gz": -22875,
-        "accion": "Diapositiva anterior"
-      },
-      {
-        "hora": "14:29:50",
-        "evento": "NEXT",
-        "gx": -11889,
-        "gz": 23850,
-        "accion": "Siguiente diapositiva"
-      },
-      {
-        "hora": "14:29:52",
-        "evento": "PREV",
-        "gx": 4490,
-        "gz": -18403,
-        "accion": "Diapositiva anterior"
-      },
-      {
-        "hora": "14:29:53",
-        "evento": "CLOSE",
-        "gx": -3782,
-        "gz": -22827,
-        "accion": "Cerrar presentación"
-      },
-      {
-        "hora": "14:29:54",
-        "evento": "START",
-        "gx": 16208,
-        "gz": -1200,
-        "accion": "Iniciar presentación"
-      },
-      {
-        "hora": "14:29:56",
-        "evento": "NEXT",
-        "gx": -7265,
-        "gz": 18049,
-        "accion": "Siguiente diapositiva"
-      },
-      {
-        "hora": "14:30:03",
-        "evento": "NEXT",
-        "gx": -9393,
-        "gz": 19677,
-        "accion": "Siguiente diapositiva"
-      },
-      {
-        "hora": "14:30:10",
-        "evento": "PREV",
-        "gx": -14724,
-        "gz": -21693,
-        "accion": "Diapositiva anterior"
-      },
-      {
-        "hora": "14:30:11",
-        "evento": "CLOSE",
-        "gx": -6056,
-        "gz": -19253,
-        "accion": "Cerrar presentación"
-      },
-      {
-        "hora": "14:36:41",
-        "evento": "PREV",
-        "gx": -8262,
-        "gz": -19589,
-        "accion": "Diapositiva anterior"
-      },
-      {
-        "hora": "14:36:53",
-        "evento": "START",
-        "gx": 32767,
-        "gz": -4760,
-        "accion": "Iniciar presentación"
-      },
-      {
-        "hora": "14:36:54",
-        "evento": "NEXT",
-        "gx": -5598,
-        "gz": 20209,
-        "accion": "Siguiente diapositiva"
-      },
-      {
-        "hora": "14:36:56",
-        "evento": "PREV",
-        "gx": -6360,
-        "gz": -19159,
-        "accion": "Diapositiva anterior"
-      },
-      {
-        "hora": "14:36:57",
-        "evento": "CLOSE",
-        "gx": -5890,
-        "gz": -25193,
-        "accion": "Cerrar presentación"
-      },
-      {
-        "hora": "14:36:58",
-        "evento": "START",
-        "gx": 24716,
-        "gz": -3330,
-        "accion": "Iniciar presentación"
-      },
-      {
-        "hora": "14:37:01",
-        "evento": "PREV",
-        "gx": -14617,
-        "gz": -27923,
-        "accion": "Diapositiva anterior"
-      },
-      {
-        "hora": "14:37:03",
-        "evento": "NEXT",
-        "gx": -7344,
-        "gz": 18738,
-        "accion": "Siguiente diapositiva"
-      },
-      {
-        "hora": "14:37:04",
-        "evento": "NEXT",
-        "gx": -11200,
-        "gz": 19623,
-        "accion": "Siguiente diapositiva"
-      },
-      {
-        "hora": "14:37:06",
-        "evento": "PREV",
-        "gx": -14521,
-        "gz": -18511,
-        "accion": "Diapositiva anterior"
-      },
-      {
-        "hora": "14:37:09",
-        "evento": "NEXT",
-        "gx": -17222,
-        "gz": 24483,
-        "accion": "Siguiente diapositiva"
-      },
-      {
-        "hora": "14:37:10",
-        "evento": "NEXT",
-        "gx": -13272,
-        "gz": 21841,
-        "accion": "Siguiente diapositiva"
-      },
-      {
-        "hora": "14:37:11",
+        "hora": "06:38:37",
         "evento": "TOGGLE_BW",
-        "gx": -17082,
-        "gz": 21045,
+        "gx": -7623,
+        "gz": 25629,
         "accion": "Pantalla negra/blanca"
       },
       {
-        "hora": "14:37:12",
+        "hora": "06:38:39",
+        "evento": "PREV",
+        "gx": -9344,
+        "gz": 25838,
+        "accion": "Diapositiva anterior"
+      },
+      {
+        "hora": "06:38:41",
         "evento": "NEXT",
-        "gx": -20999,
-        "gz": 24598,
+        "gx": -7949,
+        "gz": -32767,
         "accion": "Siguiente diapositiva"
       },
       {
-        "hora": "14:37:14",
+        "hora": "06:38:44",
+        "evento": "NEXT",
+        "gx": 1975,
+        "gz": -19218,
+        "accion": "Siguiente diapositiva"
+      },
+      {
+        "hora": "06:38:46",
+        "evento": "NEXT",
+        "gx": -6141,
+        "gz": -18813,
+        "accion": "Siguiente diapositiva"
+      },
+      {
+        "hora": "06:38:48",
+        "evento": "NEXT",
+        "gx": -7418,
+        "gz": -26899,
+        "accion": "Siguiente diapositiva"
+      },
+      {
+        "hora": "06:38:50",
         "evento": "PREV",
-        "gx": -16032,
-        "gz": -25406,
+        "gx": -20975,
+        "gz": 22482,
         "accion": "Diapositiva anterior"
       },
       {
-        "hora": "14:37:14",
-        "evento": "CLOSE",
-        "gx": -10397,
-        "gz": -24678,
-        "accion": "Cerrar presentación"
-      },
-      {
-        "hora": "14:45:30",
-        "evento": "START",
-        "gx": 20676,
-        "gz": 3028,
-        "accion": "Iniciar presentación"
-      },
-      {
-        "hora": "14:45:32",
-        "evento": "PREV",
-        "gx": 2131,
-        "gz": 23797,
-        "accion": "Diapositiva anterior"
-      },
-      {
-        "hora": "14:45:33",
+        "hora": "06:38:51",
         "evento": "TOGGLE_BW",
-        "gx": -14344,
-        "gz": 32503,
+        "gx": -17690,
+        "gz": 23232,
         "accion": "Pantalla negra/blanca"
       },
       {
-        "hora": "14:45:35",
+        "hora": "06:38:53",
         "evento": "PREV",
-        "gx": -5568,
-        "gz": 27232,
+        "gx": -19154,
+        "gz": 28547,
         "accion": "Diapositiva anterior"
       },
       {
-        "hora": "14:45:36",
-        "evento": "PREV",
-        "gx": -10828,
-        "gz": 20216,
-        "accion": "Diapositiva anterior"
-      },
-      {
-        "hora": "14:45:37",
+        "hora": "06:38:55",
         "evento": "NEXT",
-        "gx": -4618,
-        "gz": -21648,
+        "gx": -3182,
+        "gz": -24370,
         "accion": "Siguiente diapositiva"
       },
       {
-        "hora": "14:45:39",
+        "hora": "06:38:57",
         "evento": "NEXT",
-        "gx": -2516,
-        "gz": -20416,
+        "gx": -6477,
+        "gz": -28275,
         "accion": "Siguiente diapositiva"
       },
       {
-        "hora": "14:45:41",
-        "evento": "PREV",
-        "gx": -8956,
-        "gz": 24542,
-        "accion": "Diapositiva anterior"
+        "hora": "06:38:58",
+        "evento": "START",
+        "gx": 16759,
+        "gz": 8773,
+        "accion": "Iniciar presentación"
       },
       {
-        "hora": "14:45:43",
+        "hora": "06:38:59",
         "evento": "NEXT",
-        "gx": -5163,
-        "gz": -23750,
+        "gx": -10540,
+        "gz": -24587,
         "accion": "Siguiente diapositiva"
       },
       {
-        "hora": "14:45:46",
-        "evento": "PREV",
-        "gx": -15814,
-        "gz": 21621,
-        "accion": "Diapositiva anterior"
-      },
-      {
-        "hora": "14:45:50",
-        "evento": "PREV",
-        "gx": -17727,
-        "gz": 25332,
-        "accion": "Diapositiva anterior"
-      },
-      {
-        "hora": "14:45:50",
-        "evento": "TOGGLE_BW",
-        "gx": -24395,
-        "gz": 28204,
-        "accion": "Pantalla negra/blanca"
-      },
-      {
-        "hora": "14:45:53",
-        "evento": "PREV",
-        "gx": -24426,
-        "gz": 27213,
-        "accion": "Diapositiva anterior"
-      },
-      {
-        "hora": "14:45:55",
-        "evento": "NEXT",
-        "gx": -14520,
-        "gz": -26662,
-        "accion": "Siguiente diapositiva"
-      },
-      {
-        "hora": "14:45:56",
+        "hora": "06:39:00",
         "evento": "CLOSE",
-        "gx": -9959,
-        "gz": -22743,
+        "gx": -12056,
+        "gz": -26546,
         "accion": "Cerrar presentación"
-      },
-      {
-        "hora": "14:45:57",
-        "evento": "START",
-        "gx": 19745,
-        "gz": 5753,
-        "accion": "Iniciar presentación"
-      },
-      {
-        "hora": "14:46:00",
-        "evento": "PREV",
-        "gx": -18934,
-        "gz": 23885,
-        "accion": "Diapositiva anterior"
-      },
-      {
-        "hora": "14:46:02",
-        "evento": "NEXT",
-        "gx": -12572,
-        "gz": -28663,
-        "accion": "Siguiente diapositiva"
-      },
-      {
-        "hora": "14:46:04",
-        "evento": "NEXT",
-        "gx": -9383,
-        "gz": -20934,
-        "accion": "Siguiente diapositiva"
-      },
-      {
-        "hora": "14:46:06",
-        "evento": "PREV",
-        "gx": -13648,
-        "gz": 25134,
-        "accion": "Diapositiva anterior"
-      },
-      {
-        "hora": "14:46:10",
-        "evento": "NEXT",
-        "gx": -4496,
-        "gz": -19364,
-        "accion": "Siguiente diapositiva"
-      },
-      {
-        "hora": "14:46:14",
-        "evento": "PREV",
-        "gx": -14779,
-        "gz": 19199,
-        "accion": "Diapositiva anterior"
-      },
-      {
-        "hora": "14:46:16",
-        "evento": "NEXT",
-        "gx": -4967,
-        "gz": -29940,
-        "accion": "Siguiente diapositiva"
-      },
-      {
-        "hora": "14:46:33",
-        "evento": "NEXT",
-        "gx": 1390,
-        "gz": -27213,
-        "accion": "Siguiente diapositiva"
-      },
-      {
-        "hora": "14:46:36",
-        "evento": "PREV",
-        "gx": -16745,
-        "gz": 24860,
-        "accion": "Diapositiva anterior"
-      },
-      {
-        "hora": "14:46:54",
-        "evento": "NEXT",
-        "gx": 4507,
-        "gz": -21240,
-        "accion": "Siguiente diapositiva"
-      },
-      {
-        "hora": "14:46:56",
-        "evento": "NEXT",
-        "gx": -1144,
-        "gz": -26860,
-        "accion": "Siguiente diapositiva"
-      },
-      {
-        "hora": "14:46:57",
-        "evento": "PREV",
-        "gx": -12841,
-        "gz": 20468,
-        "accion": "Diapositiva anterior"
-      },
-      {
-        "hora": "14:47:17",
-        "evento": "PREV",
-        "gx": -16983,
-        "gz": 22602,
-        "accion": "Diapositiva anterior"
-      },
-      {
-        "hora": "14:47:19",
-        "evento": "NEXT",
-        "gx": -709,
-        "gz": -20170,
-        "accion": "Siguiente diapositiva"
-      },
-      {
-        "hora": "14:47:21",
-        "evento": "NEXT",
-        "gx": -9372,
-        "gz": -31165,
-        "accion": "Siguiente diapositiva"
-      },
-      {
-        "hora": "14:47:22",
-        "evento": "CLOSE",
-        "gx": -8165,
-        "gz": -23122,
-        "accion": "Cerrar presentación"
-      },
-      {
-        "hora": "14:47:25",
-        "evento": "START",
-        "gx": 28589,
-        "gz": 200,
-        "accion": "Iniciar presentación"
-      },
-      {
-        "hora": "14:47:26",
-        "evento": "NEXT",
-        "gx": -3180,
-        "gz": -20471,
-        "accion": "Siguiente diapositiva"
-      },
-      {
-        "hora": "14:47:27",
-        "evento": "CLOSE",
-        "gx": -8892,
-        "gz": -23596,
-        "accion": "Cerrar presentación"
-      },
-      {
-        "hora": "14:47:28",
-        "evento": "START",
-        "gx": 28159,
-        "gz": -129,
-        "accion": "Iniciar presentación"
-      },
-      {
-        "hora": "14:47:30",
-        "evento": "PREV",
-        "gx": -19663,
-        "gz": 22799,
-        "accion": "Diapositiva anterior"
-      },
-      {
-        "hora": "14:47:30",
-        "evento": "TOGGLE_BW",
-        "gx": -14944,
-        "gz": 20832,
-        "accion": "Pantalla negra/blanca"
-      },
-      {
-        "hora": "14:47:33",
-        "evento": "PREV",
-        "gx": -32768,
-        "gz": 22946,
-        "accion": "Diapositiva anterior"
-      },
-      {
-        "hora": "14:47:37",
-        "evento": "NEXT",
-        "gx": 1869,
-        "gz": -26178,
-        "accion": "Siguiente diapositiva"
-      },
-      {
-        "hora": "14:47:39",
-        "evento": "NEXT",
-        "gx": -2712,
-        "gz": -26096,
-        "accion": "Siguiente diapositiva"
-      },
-      {
-        "hora": "14:47:45",
-        "evento": "START",
-        "gx": 32767,
-        "gz": 8703,
-        "accion": "Iniciar presentación"
-      },
-      {
-        "hora": "14:47:58",
-        "evento": "NEXT",
-        "gx": -2441,
-        "gz": -25057,
-        "accion": "Siguiente diapositiva"
-      },
-      {
-        "hora": "14:48:00",
-        "evento": "PREV",
-        "gx": -8984,
-        "gz": 19341,
-        "accion": "Diapositiva anterior"
-      },
-      {
-        "hora": "14:48:01",
-        "evento": "TOGGLE_BW",
-        "gx": -15865,
-        "gz": 21152,
-        "accion": "Pantalla negra/blanca"
-      },
-      {
-        "hora": "14:48:03",
-        "evento": "PREV",
-        "gx": -21167,
-        "gz": 24326,
-        "accion": "Diapositiva anterior"
-      },
-      {
-        "hora": "14:48:05",
-        "evento": "NEXT",
-        "gx": -7092,
-        "gz": -21451,
-        "accion": "Siguiente diapositiva"
-      },
-      {
-        "hora": "14:48:06",
-        "evento": "CLOSE",
-        "gx": -15755,
-        "gz": -22994,
-        "accion": "Cerrar presentación"
-      },
-      {
-        "hora": "16:36:19",
-        "evento": "START",
-        "gx": 24987,
-        "gz": 12112,
-        "accion": "Iniciar presentación"
-      },
-      {
-        "hora": "16:36:22",
-        "evento": "NEXT",
-        "gx": -3878,
-        "gz": -20060,
-        "accion": "Siguiente diapositiva"
-      },
-      {
-        "hora": "16:36:26",
-        "evento": "NEXT",
-        "gx": -5188,
-        "gz": -21821,
-        "accion": "Siguiente diapositiva"
-      },
-      {
-        "hora": "16:36:28",
-        "evento": "PREV",
-        "gx": -19427,
-        "gz": 19989,
-        "accion": "Diapositiva anterior"
-      },
-      {
-        "hora": "16:36:33",
-        "evento": "NEXT",
-        "gx": -5244,
-        "gz": -18590,
-        "accion": "Siguiente diapositiva"
-      },
-      {
-        "hora": "16:36:34",
-        "evento": "CLOSE",
-        "gx": -8008,
-        "gz": -25446,
-        "accion": "Cerrar presentación"
-      },
-      {
-        "hora": "16:36:35",
-        "evento": "NEXT",
-        "gx": -6066,
-        "gz": -18941,
-        "accion": "Siguiente diapositiva"
-      },
-      {
-        "hora": "16:36:36",
-        "evento": "START",
-        "gx": 32767,
-        "gz": 10333,
-        "accion": "Iniciar presentación"
-      },
-      {
-        "hora": "16:36:37",
-        "evento": "PREV",
-        "gx": -11570,
-        "gz": 21561,
-        "accion": "Diapositiva anterior"
-      },
-      {
-        "hora": "16:36:38",
-        "evento": "TOGGLE_BW",
-        "gx": -5504,
-        "gz": 26694,
-        "accion": "Pantalla negra/blanca"
-      },
-      {
-        "hora": "16:36:49",
-        "evento": "PREV",
-        "gx": -14724,
-        "gz": 20177,
-        "accion": "Diapositiva anterior"
-      },
-      {
-        "hora": "16:36:52",
-        "evento": "NEXT",
-        "gx": 2791,
-        "gz": -18273,
-        "accion": "Siguiente diapositiva"
-      },
-      {
-        "hora": "16:36:53",
-        "evento": "CLOSE",
-        "gx": 2637,
-        "gz": -19396,
-        "accion": "Cerrar presentación"
-      },
-      {
-        "hora": "16:36:55",
-        "evento": "START",
-        "gx": 18643,
-        "gz": 10112,
-        "accion": "Iniciar presentación"
-      },
-      {
-        "hora": "16:36:59",
-        "evento": "NEXT",
-        "gx": -2480,
-        "gz": -19287,
-        "accion": "Siguiente diapositiva"
-      },
-      {
-        "hora": "16:38:35",
-        "evento": "START",
-        "gx": 18117,
-        "gz": -14670,
-        "accion": "Iniciar presentación"
-      },
-      {
-        "hora": "16:38:36",
-        "evento": "START",
-        "gx": 16221,
-        "gz": -5404,
-        "accion": "Iniciar presentación"
       }
-    ],
-    "total_gestos": 17,
-    "duracion_segundos": 235.07,
-    "fin": "2025-11-11 16:40:14"
+    ]
   }
 ]

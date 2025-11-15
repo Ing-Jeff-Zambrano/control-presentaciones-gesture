@@ -15,6 +15,9 @@ try:
 except Exception:
     hist = None
 
+# Archivo de control para cierre limpio
+STOP_FILE = os.path.join(BASE_DIR, "controller_stop.flag")
+
 PORT = os.getenv("PORT", "COM5")
 BAUD = int(os.getenv("BAUD", "115200"))
 
@@ -70,6 +73,15 @@ def main():
         except Exception:
             pass
 
+    # Limpiar archivo de stop al iniciar (por si quedó de ejecución anterior)
+    if os.path.exists(STOP_FILE):
+        try:
+            os.remove(STOP_FILE)
+            print("[INFO] Archivo de stop previo eliminado al iniciar")
+            sys.stdout.flush()
+        except:
+            pass
+
     ultimo_gesto = 0.0
     gesto_activo = False
     ultimo_der = ultimo_izq = ultimo_up = 0.0
@@ -80,6 +92,12 @@ def main():
 
     try:
         while True:
+            # Verificar archivo de stop (cierre limpio desde Django)
+            if os.path.exists(STOP_FILE):
+                print("[EXIT] Archivo de stop detectado, cerrando limpiamente...")
+                sys.stdout.flush()
+                break
+
             # Verificar si se recibió señal de cierre
             if cerrando:
                 print("[EXIT] Saliendo del bucle principal...")
@@ -166,15 +184,21 @@ def main():
                 arduino.write(b"OFF\n")
 
     except KeyboardInterrupt:
-        print("Finalizando manualmente...")
+        print("[EXIT] Finalizando manualmente...")
+        sys.stdout.flush()
     except Exception as e:
         print(f"[ERR] {e}")
+        sys.stdout.flush()
     finally:
         try:
             arduino.write(b"OFF\n")
             arduino.close()
-        except:
-            pass
+            print("[INFO] Arduino cerrado correctamente")
+            sys.stdout.flush()
+        except Exception as e:
+            print(f"[WARN] Error al cerrar Arduino: {e}")
+            sys.stdout.flush()
+        
         if hist is not None:
             try:
                 hist.cerrar_sesion()
@@ -183,6 +207,16 @@ def main():
             except Exception as e:
                 print(f"[ERR] Error al cerrar historial: {e}")
                 sys.stdout.flush()
+        
+        # Limpiar archivo de stop si existe
+        if os.path.exists(STOP_FILE):
+            try:
+                os.remove(STOP_FILE)
+                print("[INFO] Archivo de stop eliminado")
+                sys.stdout.flush()
+            except:
+                pass
+        
         print("[END] Script finalizado")
         sys.stdout.flush()
 

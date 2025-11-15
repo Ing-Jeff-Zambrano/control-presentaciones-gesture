@@ -30,11 +30,18 @@
   {% for sesion in sesiones reversed %}
   <div class="card mb-3 shadow-sm">
     <div class="card-header bg-light fw-bold">
-      📅 Sesión {{ forloop.counter }} — {{ sesion.inicio }} 
+      📅 Sesión {{ sesion.numero }} — {{ sesion.inicio }}
       {% if sesion.fin %} → {{ sesion.fin }}{% endif %}
     </div>
     <div class="card-body">
-      <p><strong>Duración:</strong> {{ sesion.duracion|default:"En curso" }}</p>
+      <p>
+        <strong>Duración:</strong>
+        {% if sesion.duracion_segundos %}
+          {{ sesion.duracion_segundos }} s
+        {% else %}
+          En curso
+        {% endif %}
+      </p>
       <p><strong>Total de gestos:</strong> {{ sesion.total_gestos }}</p>
 
       <button class="btn btn-outline-primary btn-sm" data-bs-toggle="collapse" data-bs-target="#s{{ forloop.counter }}">
@@ -47,13 +54,13 @@
             <tr><th>Hora</th><th>Evento</th><th>GX</th><th>GZ</th><th>Acción</th></tr>
           </thead>
           <tbody>
-            {% for g in sesion.gestos %}
+            {% for g in sesion.detalles %}
             <tr>
-              <td>{{ g.timestamp }}</td>
+              <td>{{ g.hora }}</td>
               <td>{{ g.evento }}</td>
               <td>{{ g.gx }}</td>
               <td>{{ g.gz }}</td>
-              <td>{{ g.action }}</td>
+              <td>{{ g.accion }}</td>
             </tr>
             {% empty %}
             <tr><td colspan="5" class="text-center text-muted">Sin gestos registrados</td></tr>
